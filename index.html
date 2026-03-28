@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Render Queue Pro Max</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="welcomeScreen" class="welcome-overlay">
+        <div class="welcome-content">
+            <div class="profile-frame">
+                <img src="images/user.jpg" alt="Md. Al Amin (Babu)" class="profile-pic" onerror="this.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='">
+            </div>
+            <h1>Render Queue Pro</h1>
+            <div class="separator"></div>
+            <p class="credits-label">Created By:</p>
+            <p class="creator-name">Md. Al Amin (Babu)</p>
+            <p class="organization">Kaler Kantho</p>
+            <button id="closeWelcomeBtn" class="btn primary-btn start-btn">Get Started ➔</button>
+        </div>
+    </div>
+
+    <div id="mainAppContainer" class="container hide-until-load">
+        <div class="header">
+            <h2>Render Queue Pro</h2>
+            <span class="badge">v6.0 Auto-Match</span>
+        </div>
+
+        <div id="updateBanner" class="update-banner hidden">
+            <span>🎉 New Update Available (v<span id="newVersionNumber"></span>)!</span>
+            <button id="downloadUpdateBtn" class="btn primary-btn" style="padding: 3px 10px; font-size: 10px; width: auto; margin: 0; min-height: unset; box-shadow: none; background: #fff; color: #007acc;">Download</button>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-target="tab-queue">🎬 Queue</button>
+            <button class="tab-btn" data-target="tab-history">⏱️ History</button>
+            <button class="tab-btn" data-target="tab-settings">⚙️ Settings</button>
+        </div>
+        
+        <div id="tab-queue" class="tab-content active">
+            <div class="card profile-section">
+                <label>Workspace Profile</label>
+                <div class="grid-2">
+                    <select id="profileSelect" class="modern-select">
+                        <option value="default">Default Profile</option>
+                    </select>
+                    <button id="saveProfileBtn" class="btn outline-btn" title="Save Current as Profile">💾 Save</button>
+                </div>
+            </div>
+
+            <div class="card output-section">
+                <div class="input-group">
+                    <label>Base Location</label>
+                    <div class="path-wrapper">
+                        <div id="outPathDisplay" class="path-text">Project Folder (Default)</div>
+                        <button id="openDirBtn" class="icon-btn" title="Open in Explorer">👁️</button>
+                        <button id="folderBtn" class="icon-btn" title="Change Base Folder">📁</button>
+                    </div>
+                </div>
+                <div class="grid-2" style="margin-top: 5px;">
+                    <div class="input-group">
+                        <label>Sub-Folder</label>
+                        <input type="text" id="subFolderInput" placeholder="e.g. Final" autocomplete="off">
+                    </div>
+                    <div class="input-group">
+                        <label>Platform (Smart Routing)</label>
+                        <select id="platformSelect" class="modern-select">
+                            <option value="">None</option>
+                            <option value="YouTube">YouTube</option>
+                            <option value="Facebook">Facebook</option>
+                            <option value="TikTok">TikTok</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="margin-top: 5px;">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="autoOpenCheck" checked>
+                        <label for="autoOpenCheck" class="check-label">Open folder after rendering finishes</label>
+                    </div>
+                    <div class="checkbox-group" style="margin-top: 5px;">
+                        <input type="checkbox" id="compressCheck">
+                        <label for="compressCheck" class="check-label" style="color: #4caf50;">⚡ Auto Compress (Save Data)</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card control-section">
+                <div class="grid-2">
+                    <div class="input-group">
+                        <label>Render Range</label>
+                        <select id="rangeSelect" class="modern-select">
+                            <option value="0">Entire Sequence</option>
+                            <option value="1">In/Out Points</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Smart Naming</label>
+                        <select id="namingSelect" class="modern-select">
+                            <option value="none">Original Name</option>
+                            <option value="date">+ Date</option>
+                            <option value="time">+ Time</option>
+                            <option value="version">+ Version (Auto)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group" style="margin-top: 10px;">
+                    <label>Export Preset (Resolution)</label>
+                    <select id="presetSelect" class="modern-select" style="border-color: #007acc;">
+                        <option value="Match_Source">🔄 Match Sequence Settings (Auto)</option>
+                        <option value="1080p">Full HD (1920x1080)</option>
+                        <option value="Square">Square (1080x1080)</option>
+                    </select>
+                </div>
+                <div class="grid-2" style="margin-top: 10px;">
+                    <button id="addBtn" class="btn outline-btn">➕ Add Single</button>
+                    <button id="addAllBtn" class="btn outline-btn special-btn">🔥 Add All Formats</button>
+                </div>
+            </div>
+
+            <div class="queue-header">
+                <label>Queue List (Drag to reorder)</label>
+                <button id="clearBtn" class="text-btn">Clear All</button>
+            </div>
+            <ul id="queueList"></ul>
+
+            <div class="actions">
+                <button id="renderBtn" class="btn primary-btn">🚀 Start Rendering</button>
+            </div>
+        </div>
+
+        <div id="tab-history" class="tab-content">
+            <div class="card">
+                <div class="queue-header">
+                    <label style="color: #007acc;">Recent Renders & Analytics</label>
+                    <button id="clearHistoryBtn" class="text-btn">Clear History</button>
+                </div>
+                <ul id="historyList" style="list-style: none; padding: 0; margin: 10px 0; max-height: 250px; overflow-y: auto;"></ul>
+            </div>
+        </div>
+
+        <div id="tab-settings" class="tab-content">
+            <div class="card">
+                <h3 style="margin-top:0; font-size: 13px; color: #007acc;">Telegram Notification</h3>
+                <p style="font-size: 10px; color: #888; margin-bottom: 10px;">Get alerted when rendering finishes.</p>
+                <div class="input-group" style="margin-bottom: 10px;">
+                    <label>Bot Token</label>
+                    <input type="password" id="tgTokenInput" placeholder="123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11">
+                </div>
+                <div class="input-group">
+                    <label>Chat ID</label>
+                    <input type="text" id="tgChatIdInput" placeholder="e.g. 123456789">
+                </div>
+                <button id="saveSettingsBtn" class="btn outline-btn" style="margin-top: 10px;">Save Settings</button>
+            </div>
+            <div class="card" style="margin-top: 10px;">
+                <h3 style="margin-top:0; font-size: 13px; color: var(--danger);">Advanced</h3>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="autoShutdownCheck">
+                    <label for="autoShutdownCheck" class="check-label" style="color: #d16969;">Auto Shutdown PC when finished</label>
+                </div>
+            </div>
+        </div>
+
+        <div id="statusBox" class="status-box hidden">
+            <span id="statusMsg"></span>
+        </div>
+    </div>
+
+    <script src="js/CSInterface.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
